@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "research-os"
+version = "0.1.0"
+description = "Autonomous scientific research workspace with arXiv/OpenAlex discovery, PDF & equation extraction, citation verification, knowledge graphs, physics research mode, BibTeX export, and human approval workflow."
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "pydantic>=2.9.0",
+    "httpx>=0.27.0",
+    "pypdf>=5.0.0",
+    "rank-bm25>=0.2.2",
+    "numpy>=1.26.0",
+    "python-multipart>=0.0.12",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3.0", "ruff>=0.6.0"]
+
+[tool.setuptools.packages.find]
+include = ["research_os*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
